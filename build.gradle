@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.kh.istad.ite.javamvc.employeemanagement'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+
+    // Source: https://mvnrepository.com/artifact/org.nocrala.tools.texttablefmt/text-table-formatter
+    implementation 'org.nocrala.tools.texttablefmt:text-table-formatter:1.2.4'
+
+    // for PostgresSQL
+    implementation 'org.postgresql:postgresql:42.7.5'
+
+}
+
+test {
+    useJUnitPlatform()
+}
